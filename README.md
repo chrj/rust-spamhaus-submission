@@ -20,6 +20,14 @@ cargo add spamhaus-submission
 
 The crate needs an async runtime. The examples below use [Tokio].
 
+## TLS
+
+The client uses the certificate store of the operating system. In a small container
+image, install the CA certificates (the `ca-certificates` package on Debian and Alpine).
+
+The client offers the post-quantum key exchange X25519MLKEM768. The server selects the
+key exchange, so the connection uses it only if the server supports it.
+
 ## Get a token
 
 1. Open <https://auth.spamhaus.org/account>.
